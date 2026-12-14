@@ -4,6 +4,7 @@
 /* Color theme matching the Ona front-end */
 :root {
   --dark-blue: #040e2e;
+  --primary-black: #000000;
   --primary-blue: #455bf1;
   --accent-blue: #3748c8;
   --text-dark: #333;
@@ -69,7 +70,7 @@ strong {
 
 /* Header/Navigation Bar */
 .header-bar {
-  background-color: var(--dark-blue);
+  background-color: var(--primary-black);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   position: fixed;
   top: 0;

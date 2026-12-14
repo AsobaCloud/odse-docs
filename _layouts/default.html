@@ -363,7 +363,7 @@ layout: default
       document.querySelectorAll('pre code').forEach(function (block) {
         var button = document.createElement('button');
         button.textContent = 'Copy';
-        button.style.cssText = 'position:absolute;top:10px;right:10px;padding:5px 10px;background:var(--primary-blue);color:white;border:none;border-radius:4px;font-size:0.8rem;cursor:pointer;opacity:0.8;';
+        button.className = 'copy-btn';
         block.parentElement.style.position = 'relative';
         block.parentElement.appendChild(button);
         button.addEventListener('click', function () {
@@ -398,5 +398,25 @@ layout: default
       .sub-sub-menu { margin-left: 10px; padding-left: 5px; }
     }
   </style>
+<section class="support-section">
+  <div class="support-grid">
+    <div class="newsletter-signup">
+      <h3>Subscribe to Updates</h3>
+      <iframe src="https://asobapowerbrief.substack.com/embed" title="Asoba Power Brief Substack" width="480" height="150" style="border: 1px solid #EEE; background: white; max-width: 100%;" frameborder="0" scrolling="no"></iframe>
+    </div>
+  </div>
+</section>
+<footer class="copyright-footer">
+  <div class="container">
+    <nav aria-label="Footer navigation" class="footer-links">
+      <a href="/docs/">Docs</a>
+      <a href="https://asobapowerbrief.substack.com/">Blog</a>
+      <a href="https://github.com/AsobaCloud/odse">GitHub</a>
+      <a href="https://asoba.co/tutorials/">ODSE Tutorials</a>
+      <a href="https://asoba.co/contact-us">Contact</a>
+    </nav>
+    <p>&copy; 2026 Asoba Corporation. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

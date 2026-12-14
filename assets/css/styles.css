@@ -14,26 +14,6 @@
   --neutral-grey: #F4F4F4;
   --code-bg: #f5f5f5;
   --code-text: #333;
-  
-  /* Ubuntu Terminal Color Scheme */
-  --ubuntu-bg: #2E3436;
-  --ubuntu-fg: #B5BBAE;
-  --ubuntu-black: #2E3436;
-  --ubuntu-red: #AE5E5E;
-  --ubuntu-green: #4E9A06;
-  --ubuntu-yellow: #8A7000;
-  --ubuntu-blue: #3465A4;
-  --ubuntu-purple: #75507B;
-  --ubuntu-cyan: #06989A;
-  --ubuntu-white: #B5BBAE;
-  --ubuntu-bright-black: #555753;
-  --ubuntu-bright-red: #EF2929;
-  --ubuntu-bright-green: #8AE234;
-  --ubuntu-bright-yellow: #FCE94F;
-  --ubuntu-bright-blue: #729FCF;
-  --ubuntu-bright-purple: #AD7FA8;
-  --ubuntu-bright-cyan: #34E2E2;
-  --ubuntu-bright-white: #EEEEEC;
 }
 
 /* Reset and base styles */
@@ -96,15 +76,13 @@ strong {
   z-index: 100;
   display: flex;
   align-items: center;
-  padding: 40px 90px 0 90px;
+  justify-content: space-between;
+  padding: 0 90px;
 }
 
 .branding {
-  position: relative;
-  left: -10px; /* Adjust logo position to match original */
   display: flex;
   align-items: center; /* Ensures vertical centering */
-  margin-top: -15px; /* Compensate for the added top padding */
 }
 
 .branding img {
@@ -120,8 +98,6 @@ strong {
   font-weight: 700;
   margin-left: 15px;
   white-space: nowrap;
-  position: relative;
-  top: 1px; /* Fine-tune vertical alignment */
 }
 
 .search-container-top {
@@ -130,7 +106,6 @@ strong {
   transform: translateX(-50%);
   width: 320px;
   max-width: 320px;
-  margin-top: -15px; /* Adjust for the new top padding */
 }
 
 .search-container-top input {
@@ -145,8 +120,7 @@ strong {
 .top-links {
   display: flex;
   gap: 15px;
-  margin-left: auto;
-  margin-top: -15px; /* Align with the logo for the new top padding */
+  align-items: center;
 }
 
 .top-links a {
@@ -154,6 +128,7 @@ strong {
   text-decoration: none;
   font: normal 12px / 16px 'DM Sans', Helvetica, Arial, sans-serif;
   padding: 5px;
+  transition: color 0.3s ease;
 }
 
 /* Nav menu styles */
@@ -213,28 +188,29 @@ strong {
   color: var(--white) !important;
 }
 
-/* Inline code styling */
+/* === Marketing code import (source: dist/nehanda.html:51-53,212-218,259-293; dist/about.html:731-738) === */
 code {
-  background: var(--neutral-grey);
-  color: var(--code-text);
-  padding: 2px 6px;
+  background: #F9FAFB;
+  color: var(--primary-blue);
+  padding: 2px 8px;
   border-radius: 4px;
-  font-family: 'Courier New', monospace;
-  font-size: 0.95em;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
 }
 
-/* Code block styling */
 pre {
-  background: var(--neutral-grey);
-  color: var(--code-text);
-  padding: 20px;
-  border-radius: 8px;
+  background: #040e2e;
+  border: 1px solid #2b3863;
+  border-radius: 12px;
+  padding: 18px 20px;
   overflow-x: auto;
   margin: 20px 0;
-  font-family: 'Courier New', monospace;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #e5e9f5;
   position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
 }
 
 pre code {
@@ -243,245 +219,41 @@ pre code {
   border-radius: 0;
   display: block;
   overflow-x: auto;
-  line-height: 1.5;
+  line-height: inherit;
   color: inherit;
   font-size: inherit;
   box-shadow: none;
 }
 
-/* Rouge syntax highlighting for Jekyll */
-/* Comments */
-.highlight .c,    /* Comment */
-.highlight .cm,   /* Comment.Multiline */
-.highlight .cp,   /* Comment.Preproc */  
-.highlight .c1,   /* Comment.Single */
-.highlight .cs {  /* Comment.Special */
-  color: var(--ubuntu-bright-black);
-  font-style: italic;
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Strings */
-.highlight .s,    /* Literal.String */
-.highlight .sb,   /* Literal.String.Backtick */
-.highlight .sc,   /* Literal.String.Char */
-.highlight .s2,   /* Literal.String.Double */
-.highlight .se,   /* Literal.String.Escape */
-.highlight .sh,   /* Literal.String.Heredoc */
-.highlight .si,   /* Literal.String.Interpol */
-.highlight .sx,   /* Literal.String.Other */
-.highlight .sr,   /* Literal.String.Regex */
-.highlight .s1,   /* Literal.String.Single */
-.highlight .ss {  /* Literal.String.Symbol */
-  color: var(--ubuntu-bright-green);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Numbers */
-.highlight .m,    /* Literal.Number */
-.highlight .mb,   /* Literal.Number.Bin */
-.highlight .mf,   /* Literal.Number.Float */
-.highlight .mh,   /* Literal.Number.Hex */
-.highlight .mi,   /* Literal.Number.Integer */
-.highlight .il,   /* Literal.Number.Integer.Long */
-.highlight .mo {  /* Literal.Number.Oct */
-  color: var(--ubuntu-bright-cyan);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Keywords */
-.highlight .k,    /* Keyword */
-.highlight .kc,   /* Keyword.Constant */
-.highlight .kd,   /* Keyword.Declaration */
-.highlight .kn,   /* Keyword.Namespace */
-.highlight .kp,   /* Keyword.Pseudo */
-.highlight .kr,   /* Keyword.Reserved */
-.highlight .kt {  /* Keyword.Type */
-  color: var(--ubuntu-bright-blue);
-  font-weight: bold;
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Operators */
-.highlight .o,    /* Operator */
-.highlight .ow {  /* Operator.Word */
-  color: var(--ubuntu-bright-yellow);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Functions and Names */
-.highlight .n,    /* Name */
-.highlight .na,   /* Name.Attribute */
-.highlight .nb,   /* Name.Builtin */
-.highlight .bp,   /* Name.Builtin.Pseudo */
-.highlight .nc,   /* Name.Class */
-.highlight .no,   /* Name.Constant */
-.highlight .nd,   /* Name.Decorator */
-.highlight .ni,   /* Name.Entity */
-.highlight .ne,   /* Name.Exception */
-.highlight .nf,   /* Name.Function */
-.highlight .nl,   /* Name.Label */
-.highlight .nn,   /* Name.Namespace */
-.highlight .nx,   /* Name.Other */
-.highlight .py,   /* Name.Property */
-.highlight .nt,   /* Name.Tag */
-.highlight .nv,   /* Name.Variable */
-.highlight .vc,   /* Name.Variable.Class */
-.highlight .vg,   /* Name.Variable.Global */
-.highlight .vi {  /* Name.Variable.Instance */
-  color: var(--ubuntu-fg);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Special highlighting for function names */
-.highlight .nf {  /* Name.Function */
-  color: var(--ubuntu-bright-purple);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Variables */
-.highlight .nv,   /* Name.Variable */
-.highlight .vc,   /* Name.Variable.Class */
-.highlight .vg,   /* Name.Variable.Global */
-.highlight .vi {  /* Name.Variable.Instance */
-  color: var(--ubuntu-bright-cyan);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Generic tokens */
-.highlight .gd {  /* Generic.Deleted */
-  color: var(--ubuntu-bright-red);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-.highlight .gi {  /* Generic.Inserted */
-  color: var(--ubuntu-bright-green);
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Ensure all syntax highlighting elements use the same font */
-.highlight * {
-  font-family: 'Ubuntu Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
-}
-
-/* Special styling for bash/shell commands */
-pre code:has(.bash), 
-pre[class*="bash"],
-pre[class*="shell"] {
-  position: relative;
-}
-
-pre code:has(.bash)::before,
-pre[class*="bash"]::before,
-pre[class*="shell"]::before {
-  content: "$ ";
-  color: var(--ubuntu-bright-green);
-  font-weight: bold;
-  position: absolute;
-  left: 20px;
-  top: 20px;
-}
-
-/* Adjust padding for bash/shell blocks to account for prompt */
-pre[class*="bash"] code,
-pre[class*="shell"] code {
-  padding-left: 30px;
-}
-
-/* Terminal window styling for larger code blocks */
-pre.terminal {
-  background-color: var(--ubuntu-bg);
-  border: 2px solid var(--ubuntu-bright-black);
-  border-radius: 8px;
-  position: relative;
-  padding-top: 35px;
-}
-
-pre.terminal::before {
-  content: "???";
-  position: absolute;
-  top: 8px;
-  left: 12px;
-  color: var(--ubuntu-red);
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-/* Header/Navigation Bar */
-.header-bar {
-  background-color: var(--dark-blue);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  padding: 40px 90px 0 90px;
-}
-
-.branding {
-  position: relative;
-  left: -10px; /* Adjust logo position to match original */
-  display: flex;
-  align-items: center; /* Ensures vertical centering */
-  margin-top: -15px; /* Compensate for the added top padding */
-}
-
-.branding img {
-  width: 50px;
-  height: 50px; /* Make it a perfect square */
-  object-fit: contain; /* Ensure the image fits without stretching */
-  display: block; /* Remove any extra space below the image */
-}
-
-.site-title {
-  color: var(--white);
-  font-size: 20px;
+.copy-btn {
+  background: transparent;
+  border: 1px solid #2b3863;
+  color: #d7ddec;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 0.72rem;
   font-weight: 700;
-  margin-left: 15px;
-  white-space: nowrap;
-  position: relative;
-  top: 1px; /* Fine-tune vertical alignment */
-}
-
-.search-container-top {
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 320px;
-  max-width: 320px;
-  margin-top: -15px; /* Adjust for the new top padding */
+  top: 10px;
+  right: 10px;
 }
 
-.search-container-top input {
-  width: 100%;
-  padding: 8px 15px;
-  border: 1px solid #ddd;
-  border-radius: 3px;
-  font-size: 14px;
-  height: 38px;
-}
-
-.top-links {
-  display: flex;
-  gap: 15px;
-  margin-left: auto;
-  margin-top: -15px; /* Align with the logo for the new top padding */
-}
-
-.top-links a {
+.copy-btn:hover {
+  border-color: #8B99F7;
   color: var(--white);
-  text-decoration: none;
-  font: normal 12px / 16px 'DM Sans', Helvetica, Arial, sans-serif;
-  padding: 5px;
 }
 
-/* Nav menu styles */
-.top-links a:hover {
-  color: var(--primary-blue);
+/* Rouge token reset: inherit marketing panel colours instead of Ubuntu palette.
+   Token spans keep inherited colour; comments get marketing span colour #9ca8c7. */
+.highlight .c, .highlight .cm, .highlight .cp, .highlight .c1, .highlight .cs {
+  color: #9ca8c7;
+  font-style: normal;
+}
+
+.highlight * {
+  font-family: inherit;
 }
 
 /* Sidebar Navigation */
@@ -3019,4 +2791,62 @@ p, ul, ol, div, blockquote, table, h1, h2, h3, h4, h5, h6 {
   .content {
     width: calc(100% - 250px);
   }
+}
+
+/* === Marketing footer import (source: website/dist/includes/common.css:183-194, dist/nehanda.html:603-619) === */
+.copyright-footer {
+  background-color: #000000;
+  color: var(--white);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.copyright-footer p {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Substack subscribe block (source: dist/nehanda.html:991-994; iframe self-styles inline) */
+.support-grid {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.support-grid .newsletter-signup {
+  flex: 1;
+  min-width: 320px;
+}
+
+.newsletter-signup h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.copyright-footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
 }

@@ -2434,17 +2434,7 @@ p, ul, ol, div, blockquote, table, h1, h2, h3, h4, h5, h6 {
 }
 
 .code-example-card pre {
-  background: var(--code-bg);
-  padding: 16px;
-  border-radius: 4px;
-  overflow-x: auto;
   margin-bottom: 12px;
-}
-
-.code-example-card code {
-  font-family: monospace;
-  font-size: 0.875rem;
-  color: var(--code-text);
 }
 
 .code-example-link {

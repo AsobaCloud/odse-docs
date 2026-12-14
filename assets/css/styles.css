@@ -14,6 +14,9 @@
   --neutral-grey: #F4F4F4;
   --code-bg: #f5f5f5;
   --code-text: #333;
+  --gray-50: #F9FAFB;
+  --gray-600: #4B5563;
+  --gray-900: #111827;
 }
 
 /* Reset and base styles */
@@ -83,6 +86,7 @@ strong {
 .branding {
   display: flex;
   align-items: center; /* Ensures vertical centering */
+  margin-bottom: 0;
 }
 
 .branding img {
@@ -103,9 +107,11 @@ strong {
 .search-container-top {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
   width: 320px;
   max-width: 320px;
+  margin-bottom: 0;
 }
 
 .search-container-top input {
@@ -121,6 +127,7 @@ strong {
   display: flex;
   gap: 15px;
   align-items: center;
+  margin-bottom: 0;
 }
 
 .top-links a {
@@ -2825,24 +2832,113 @@ p, ul, ol, div, blockquote, table, h1, h2, h3, h4, h5, h6 {
   text-decoration: underline;
 }
 
-/* Substack subscribe block (source: dist/nehanda.html:991-994; iframe self-styles inline) */
+/* === Marketing support section (follow-up; sources: dist/nehanda.html:590-601, 976-995 inline styles; dist/includes/common.css:176-180) ===
+   Scoped under .support-section so docs layout pieces are untouched:
+   - docs global .btn-primary (styles.css:843) is NOT overwritten
+   - docs .support-button (styles.css:689) is NOT overwritten (live on cloud legal/*.md) */
+.support-section {
+  background: var(--gray-50);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border-grey);
+  margin-left: 250px; /* clear fixed sidebar, mirrors .content */
+}
+
+.support-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  margin-bottom: 0;
+}
+
+.support-section h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+}
+
 .support-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 40px;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.support-section .contact-support h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 12px;
+}
+
+.support-section .contact-support p {
+  color: var(--gray-600);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.support-section .support-buttons {
+  display: flex;
+  gap: 12px;
   flex-wrap: wrap;
-  align-items: flex-start;
+  margin-bottom: 0;
 }
 
-.support-grid .newsletter-signup {
-  flex: 1;
-  min-width: 320px;
+.support-section .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
 }
 
-.newsletter-signup h3 {
+.support-section .btn-primary {
+  background: var(--primary-blue);
+  color: var(--white);
+  border-color: var(--primary-blue);
+}
+
+.support-section .btn-primary:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--white);
+}
+
+.support-section .newsletter-signup h3 {
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--text-dark);
   margin-bottom: 12px;
+}
+
+.support-section .contact-support,
+.support-section .newsletter-signup {
+  margin-bottom: 0;
+}
+
+@media (max-width: 968px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .support-section {
+    margin-left: 0;
+  }
+
+  .support-section .container {
+    padding: 0 20px;
+  }
 }
 
 .copyright-footer .container {

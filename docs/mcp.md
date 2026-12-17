@@ -40,9 +40,10 @@ npx -y @asobacloud/odse-mcp
 
 Set `ODSE_WORKSPACE` to an absolute directory path if you want agents to reference telemetry files by relative path. The server speaks MCP over **stdio** — no HTTP port needed.
 
-## Client Setup Guides
+## Guides & Tutorials
 
 - [Using with AI Agents (Cursor, Claude Code, Codex)](/docs/mcp/using-with-ai-agents)
+- [Telemetry Ingestion Tutorial (MCP Inspector & Workflows)](/docs/mcp/tutorial)
 
 ## Related Docs
 
